@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+backend/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# build output
+dist/
+*.tsbuildinfo
+
+# secrets and local configuration
+.env
+.env.*
+!.env.example
+backend/.env
+!backend/.env.example
+
+# databases and local artefacts
+*.db
+*.sqlite3
+backend/opportunityos.db
+backend/*.db
+coverage/
+.DS_Store
+
+# vite cache
+.vite/

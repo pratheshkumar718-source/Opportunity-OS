@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --canvas: 247 248 250;
+    --panel: 255 255 255;
+    --elevated: 255 255 255;
+    --line: 226 231 238;
+    --ink: 23 32 51;
+    --muted: 113 128 150;
+    --brand: 37 48 110;
+    --accent: 86 87 214;
+    --success: 14 145 104;
+    --warning: 180 118 24;
+    --danger: 194 52 52;
+  }
+
+  .dark {
+    --canvas: 12 15 21;
+    --panel: 19 23 31;
+    --elevated: 24 29 39;
+    --line: 39 46 59;
+    --ink: 230 235 244;
+    --muted: 145 158 178;
+    --brand: 165 176 235;
+    --accent: 138 138 246;
+    --success: 52 199 143;
+    --warning: 231 174 82;
+    --danger: 240 113 113;
+  }
+
+  * {
+    @apply border-line;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    background: rgb(var(--accent) / 0.18);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent) / 0.55);
+    outline-offset: 2px;
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.018em;
+  }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: rgb(var(--muted) / 0.28); border-radius: 999px; border: 3px solid transparent; background-clip: content-box; }
+  ::-webkit-scrollbar-track { background: transparent; }
+}
+
+@layer components {
+  .surface {
+    @apply rounded-xl border border-line bg-panel shadow-card;
+  }
+  .label-caps {
+    @apply text-[10.5px] font-semibold uppercase tracking-[0.09em] text-muted;
+  }
+  .table-cell {
+    @apply px-4 py-3 text-[13px] align-middle;
+  }
+  .field {
+    @apply w-full rounded-lg border border-line bg-panel px-3 py-2 text-[13px] text-ink placeholder:text-muted/70 transition-colors;
+  }
+  .field:focus {
+    @apply border-accent/60 outline-none ring-2 ring-accent/10;
+  }
+  .nav-item {
+    @apply flex items-center gap-2.5 rounded-lg px-2.5 py-[7px] text-[13px] font-medium text-muted transition-colors hover:bg-canvas hover:text-ink;
+  }
+  .nav-item-active {
+    @apply bg-accent/[0.07] text-accent hover:bg-accent/[0.09] hover:text-accent;
+  }
+}
+
+@media print {
+  .no-print { display: none !important; }
+}
